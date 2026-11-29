@@ -17,6 +17,7 @@ export function generateUserData() {
 
     address: {
       street: "123 Main Street",
+      house_number: "123",
       city: "New York",
       state: "New York",
       country: "US",

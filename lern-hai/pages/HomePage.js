@@ -20,15 +20,13 @@ export class HomePage {
   }
 
   // Open homepage
-  async goto() {
+  // Open homepage
+  async goto(expectProducts = true) {
     await this.page.goto("/");
-    await expect(this.productNames.first()).toBeVisible();
-  }
 
-  // Search for a product
-  async searchProduct(keyword) {
-    await this.searchInput.fill(keyword);
-    await this.searchButton.click();
+    if (expectProducts) {
+      await expect(this.productNames.first()).toBeVisible();
+    }
   }
 
   // Apply category filter
@@ -126,5 +124,25 @@ export class HomePage {
     await expect(this.navMenu).toContainText(
       `${firstName} ${lastName}`
     );
+  }
+
+  // Open a product using its position in the catalogue
+  async openProduct(index) {
+    const product = this.productNames.nth(index);
+
+    await expect(product).toBeVisible();
+    await product.click();
+  }
+
+  // Verify empty product state
+  async verifyEmptyState() {
+    const emptyStateMessage = this.page.getByText(
+      "There are no products found.",
+      { exact: true }
+    );
+
+    await expect(emptyStateMessage).toBeVisible();
+
+    await expect(this.productNames).toHaveCount(0);
   }
 }
