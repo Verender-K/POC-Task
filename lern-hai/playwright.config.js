@@ -1,4 +1,4 @@
-// @ts-check
+
 import { defineConfig, devices } from "@playwright/test";
 import dotenv from "dotenv";
 
@@ -20,49 +20,42 @@ export default defineConfig({
   use: {
     baseURL: process.env.BASE_URL,
     testIdAttribute: "data-test",
-
     trace: "on-first-retry",
-
     screenshot: "only-on-failure",
   },
 
   projects: [
-    // Authentication setup for A2
+    // Authentication setup
     {
       name: "setup",
       testMatch: "**/A2-task/auth.setup.js",
     },
 
-    // Customer tests using saved authentication
+    // Chromium browser
     {
-      name: "customer",
-      testMatch: "**/A2-task/*.spec.js",
+      name: "chromium",
       dependencies: ["setup"],
       use: {
         ...devices["Desktop Chrome"],
-        storageState: "playwright/.auth/customer.json",
       },
     },
 
-    // Chromium
-    {
-      name: "chromium",
-      testIgnore: "**/A2-task/**",
-      use: { ...devices["Desktop Chrome"] },
-    },
-
-    // Firefox
+    // Firefox browser
     {
       name: "firefox",
-      testIgnore: "**/A2-task/**",
-      use: { ...devices["Desktop Firefox"] },
+      dependencies: ["setup"],
+      use: {
+        ...devices["Desktop Firefox"],
+      },
     },
 
-    // WebKit
+    // WebKit browser
     {
       name: "webkit",
-      testIgnore: "**/A2-task/**",
-      use: { ...devices["Desktop Safari"] },
+      dependencies: ["setup"],
+      use: {
+        ...devices["Desktop Safari"],
+      },
     },
   ],
 });

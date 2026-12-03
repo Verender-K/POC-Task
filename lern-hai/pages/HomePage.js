@@ -20,7 +20,6 @@ export class HomePage {
   }
 
   // Open homepage
-  // Open homepage
   async goto(expectProducts = true) {
     await this.page.goto("/");
 
@@ -28,6 +27,12 @@ export class HomePage {
       await expect(this.productNames.first()).toBeVisible();
     }
   }
+  
+// Search for a product
+async searchProduct(keyword) {
+  await this.searchInput.fill(keyword);
+  await this.searchButton.click();
+}
 
   // Apply category filter
   async applyCategoryFilter(categoryName) {
