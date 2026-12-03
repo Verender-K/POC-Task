@@ -98,8 +98,6 @@ test("Complete a full checkout and verify confirmation", async ({
 
   // Step 11: Select Cash on Delivery
   await checkoutPage.selectPaymentMethod("cash-on-delivery");
-    await page.pause();
-
   // Step 12: Confirm payment
   await checkoutPage.confirmPayment();
 
